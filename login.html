@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login - Video Chat</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center}
+    .card-animate{animation:floatIn 700ms ease both}
+    @keyframes floatIn{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+  </style>
+</head>
+<body class="app-bg theme-light">
+  <div class="login-wrap">
+    <div class="card p-4 app-card card-animate" style="min-width:320px;max-width:420px;">
+      <h3 class="mb-3">Welcome to Video Chat</h3>
+      <p class="small text-muted">Sign in to start meeting new people.</p>
+
+      <div id="loginError" class="text-danger small mb-2"></div>
+
+      <div class="d-flex align-items-center mb-3">
+        <div class="me-2" id="loginSpinner" style="display:none">
+          <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div>
+        </div>
+        <div class="flex-grow-1 d-grid">
+          <button id="googleLoginBtn" class="btn btn-outline-primary">Continue with Google</button>
+        </div>
+      </div>
+
+      <hr />
+
+      <label class="small">Email</label>
+      <input id="loginEmail" class="form-control mb-1" type="email" placeholder="you@example.com">
+      <label class="small">Password</label>
+      <input id="loginPassword" class="form-control mb-2" type="password" placeholder="password">
+      <div class="d-grid gap-2">
+        <button id="emailLoginBtn" class="btn btn-primary">Sign in</button>
+        <button id="emailSignupBtn" class="btn btn-outline-success">Create account</button>
+      </div>
+
+      <div class="text-center small text-muted mt-3">By signing in you agree to try responsibly.</div>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>
